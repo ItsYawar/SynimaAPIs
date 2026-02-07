@@ -13,12 +13,14 @@ namespace Synima.Controllers
     [ApiController]
     public class CustomerController(ISender sender) : ControllerBase
     {
+        // private readonly IMediator _mediator;
         [HttpPost("CreateCustomer")]
         public async Task<IActionResult> AddCustomer([FromBody] CustomerEntity customerEntity)
         {
             var result = await sender.Send(new AddCustomerCommand(customerEntity));
             return Ok(result);
         }
+        // Get all customers endpoint
         [HttpGet("GetAllCustomers")]
         public async Task<IActionResult> GetAllCustomersAsync()
         {
